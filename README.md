@@ -8,6 +8,49 @@ layer: a 0–100 score, a verdict, domain age and catch-all risk per address.
 Built for Claude Code / Codex / Cursor-style agents: install it as a skill,
 hand it a list, get an evidence-backed report.
 
+## MCP server
+
+This repo is also a **Model Context Protocol (MCP) server**: `mcp_server.py`
+speaks MCP over stdio (JSON-RPC, protocol version 2024-11-05) using only the
+Python standard library — no dependencies, no MCP SDK required. It exposes
+two tools, implemented on top of the same local checker:
+
+| Tool | Input | Output |
+|---|---|---|
+| `check_email` | `{ "email": "user@example.com" }` | Full verdict object (status, issues, suggestion, MX records, deep layer when a key is set) |
+| `check_emails` | `{ "emails": ["a@x.com", "b@y.com"] }` | Per-address verdicts plus a summary (totals by status, disposable, typos, MX) |
+
+Run it directly:
+
+```bash
+python3 mcp_server.py
+```
+
+Or with Docker (a `Dockerfile` is included, `python:3.12-slim`, no installs):
+
+```bash
+docker build -t emailcheck-diagnose .
+docker run -i emailcheck-diagnose
+```
+
+Add it to any MCP client (e.g. Claude Desktop `claude_desktop_config.json`):
+
+```json
+{
+  "mcpServers": {
+    "emailcheck-diagnose": {
+      "command": "python3",
+      "args": ["/path/to/emailcheck-diagnose/mcp_server.py"],
+      "env": { "EMAILCHECK_RAPIDAPI_KEY": "your_key_here" }
+    }
+  }
+}
+```
+
+The `EMAILCHECK_RAPIDAPI_KEY` env var is optional — without it the free
+local layer runs; with it the deep layer (score, verdict, domain age,
+catch-all risk) activates for each address, exactly as in the CLI.
+
 ## Install
 
 ```bash
