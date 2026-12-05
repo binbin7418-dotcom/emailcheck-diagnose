@@ -1,0 +1,44 @@
+# EmailCheck Diagnose - fixed dirty sample set (regression baseline)
+# One address per line. Blank lines and lines starting with # are skipped.
+# Categories covered: normal corporate, normal free provider, role account,
+# disposable, domain typo, missing @, multiple @, empty local part,
+# empty domain, missing TLD, whitespace inside, paste residue (quotes /
+# spaces / mailto:), unicode local part, unicode domain (IDNA),
+# overlong local part, bad dot placement, bad domain label, short TLD,
+# no-MX domain, duplicate.
+
+alice.johnson@acme-corp.com
+bob.smith@gmail.com
+carol@outlook.com
+admin@acme-corp.com
+support@163.com
+noreply@shop.example.org
+postmaster@example.com
+temp@10minutemail.com
+x@mailinator.com
+someone@yopmail.com
+user@guerrillamail.com
+user@gmial.com
+user@gamil.com
+user@hotmial.com
+user@outlok.com
+plainaddress
+a@@b.com
+@gmail.com
+user@
+user@gmail
+user name@gmail.com
+"quoted.user@gmail.com"
+   spaced.user@yahoo.com
+mailto:boss@company.co.uk
+üser@example.com
+user@münchen.de
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@gmail.com
+user..dots@gmail.com
+.leading@gmail.com
+user@-badlabel.com
+user@domain.c
+nobody@no-such-domain-zzz12345.example
+ceo@proton.me
+info@qq.com
+bob.smith@gmail.com
