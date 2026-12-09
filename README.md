@@ -1,4 +1,5 @@
 # EmailCheck Diagnose
+[![MCP Server](https://glama.ai/mcp/servers/binbin7418-dotcom/emailcheck-diagnose/badge)](https://glama.ai/mcp/servers/binbin7418-dotcom/emailcheck-diagnose)
 
 **A free email list health check that runs inside your AI agent** — syntax,
 typo fixes, disposable domains, role accounts and MX presence, with no API
