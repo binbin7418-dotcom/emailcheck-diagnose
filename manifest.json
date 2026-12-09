@@ -1,0 +1,38 @@
+{
+  "author": {
+    "name": "NewKwLab",
+    "url": "https://github.com/binbin7418-dotcom"
+  },
+  "description": "Free local email list health check: syntax, domain typo suggestions, disposable-domain and role-account detection, MX lookup. Optional deep layer (0-100 score, verdict, domain age, catch-all risk) via the EmailCheck API.",
+  "license": "MIT",
+  "manifest_version": "0.3",
+  "name": "emailcheck-diagnose",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/binbin7418-dotcom/emailcheck-diagnose"
+  },
+  "server": {
+    "entry_point": "mcp_server.py",
+    "mcp_config": {
+      "args": [
+        "mcp_server.py"
+      ],
+      "command": "python3",
+      "env": {
+        "EMAILCHECK_RAPIDAPI_KEY": ""
+      }
+    },
+    "type": "python"
+  },
+  "tools": [
+    {
+      "description": "Run the free local EmailCheck Diagnose checks on one email address: syntax validation, domain typo suggestion, disposable/temporary domain detection, role account detection, free provider flag and MX record lookup.",
+      "name": "check_email"
+    },
+    {
+      "description": "Run the free local EmailCheck Diagnose checks on a batch of email addresses. Returns batch verdicts plus a summary.",
+      "name": "check_emails"
+    }
+  ],
+  "version": "1.0.0"
+}
