@@ -1,0 +1,26 @@
+{
+  "name": "emailcheck-diagnose",
+  "version": "1.0.0",
+  "description": "Free email list health check for AI agents - format, MX, disposable-domain and typo checks locally with zero API key; deep verification via the EmailCheck API.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/binbin7418-dotcom/emailcheck-diagnose.git"
+  },
+  "bin": {
+    "emailcheck-diagnose": "scripts/install.js"
+  },
+  "scripts": {
+    "install-skill": "node scripts/install.js"
+  },
+  "files": [
+    "SKILL.md",
+    "scripts/check.py",
+    "scripts/install.js",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=14"
+  }
+}
