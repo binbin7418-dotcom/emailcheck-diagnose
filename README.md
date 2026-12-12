@@ -54,10 +54,44 @@ catch-all risk) activates for each address, exactly as in the CLI.
 
 ## Install
 
+Three ways to install — pick one.
+
+### 1. One line (npx, recommended)
+
+```bash
+npx github:binbin7418-dotcom/emailcheck-diagnose
+```
+
+That installs the skill to `~/.claude/skills/emailcheck-diagnose/`
+(`SKILL.md` + `scripts/check.py`). To install into a different skills
+directory, pass `--target`:
+
+```bash
+npx github:binbin7418-dotcom/emailcheck-diagnose --target ~/.claude/skills
+# per project instead:
+npx github:binbin7418-dotcom/emailcheck-diagnose --target .claude/skills
+```
+
+Requires Node.js 14+ for the installer (`scripts/install.js`); the checker
+itself is Python (see below).
+
+### 2. Clone + copy
+
+Create the skills directory first if it does not exist yet
+(`mkdir -p ~/.claude/skills`), then:
+
 ```bash
 git clone https://github.com/binbin7418-dotcom/emailcheck-diagnose.git
 cp -r emailcheck-diagnose ~/.claude/skills/        # personal, all projects
 # or: cp -r emailcheck-diagnose .claude/skills/    # per project
+```
+
+### 3. Copy-paste prompt (let your agent install it)
+
+Paste this prompt to your AI agent (Claude Code / Codex / Cursor-style):
+
+```text
+Install the emailcheck-diagnose skill from https://github.com/binbin7418-dotcom/emailcheck-diagnose : clone it into ~/.claude/skills/emailcheck-diagnose (or the equivalent skills directory for this agent), verify that SKILL.md and scripts/check.py are present, then run python3 ~/.claude/skills/emailcheck-diagnose/scripts/check.py alice@example.com user@gmial.com and show me the result. Do not ask for an API key - the free layer needs none.
 ```
 
 Requires Python 3.8+. Standard library only — nothing to pip install.
