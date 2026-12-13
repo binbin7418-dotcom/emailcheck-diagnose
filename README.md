@@ -11,7 +11,7 @@ hand it a list, get an evidence-backed report.
 
 Email validation diagnose for AI agents and list cleaning — local format / MX / disposable / typo checks with zero API key, deep verdict via EmailCheck.
 
-**Try in browser (zero upload):** https://email.newkwlab.com/
+**Try in browser (free, no signup):** https://email.newkwlab.com/
 
 | Layer | This repo (free, local) | EmailCheck API |
 |---|---|---|
