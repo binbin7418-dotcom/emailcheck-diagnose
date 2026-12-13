@@ -9,6 +9,16 @@ layer: a 0–100 score, a verdict, domain age and catch-all risk per address.
 Built for Claude Code / Codex / Cursor-style agents: install it as a skill,
 hand it a list, get an evidence-backed report.
 
+Email validation diagnose for AI agents and list cleaning — local format / MX / disposable / typo checks with zero API key, deep verdict via EmailCheck.
+
+**Try in browser (zero upload):** https://email.newkwlab.com/
+
+| Layer | This repo (free, local) | EmailCheck API |
+|---|---|---|
+| Format / typo / disposable / MX | Yes | Yes |
+| Score / verdict / catch-all / domain age | No | Yes |
+| API key needed | No | Yes (100 free/month) |
+
 ## MCP server
 
 This repo is also a **Model Context Protocol (MCP) server**: `mcp_server.py`
