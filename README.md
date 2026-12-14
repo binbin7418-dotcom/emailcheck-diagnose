@@ -227,3 +227,8 @@ $29/month · 50,000 calls.
 ## License
 
 MIT
+
+## Newsletter
+Tool Tasting: one job, same files, real outputs — https://buttondown.com/tool-tasting
+
+
