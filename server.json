@@ -1,0 +1,27 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.binbin7418-dotcom/emailcheck-diagnose",
+  "description": "Free local email list health check: syntax, MX, disposable and typo checks for AI agents.",
+  "repository": {
+    "url": "https://github.com/binbin7418-dotcom/emailcheck-diagnose",
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "packages": [
+    {
+      "registryType": "oci",
+      "identifier": "ghcr.io/binbin7418-dotcom/emailcheck-diagnose:1.0.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "EMAILCHECK_RAPIDAPI_KEY",
+          "description": "Optional EmailCheck RapidAPI key for deep verification. Free local checks work without it.",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}
